@@ -103,7 +103,7 @@ inline constexpr wchar_t kMozcRegKey[] =
 inline constexpr wchar_t kElevatedProcessDisabledKey[] =
     L"Software\\Policies\\Google\\Google Japanese Input\\Preferences";
 #else   // !GOOGLE_JAPANESE_INPUT_BUILD
-inline constexpr char kCompanyNameInEnglish[] = "Yajime Project";
+inline constexpr char kCompanyNameInEnglish[] = "magicant";
 // Use Local prefix so that modules running under AppContainer can access.
 inline constexpr char kEventPathPrefix[] = "Local\\Yajime.event.";
 inline constexpr char kMutexPathPrefix[] = "Local\\Yajime.mutex.";
@@ -130,9 +130,9 @@ inline constexpr wchar_t kIMEUIWndClassName[] = L"YajimeUIWindow";
 inline constexpr char kIPCPrefix[] = "\\\\.\\pipe\\yajime.";
 inline constexpr wchar_t kCandidateUIDescription[] = L"YajimeCandidateUI";
 inline constexpr wchar_t kConfigurationDisplayname[] = L"Yajime Configuration";
-inline constexpr wchar_t kMozcRegKey[] = L"Software\\Yajime Project\\Yajime";
+inline constexpr wchar_t kMozcRegKey[] = L"Software\\magicant\\Yajime";
 inline constexpr wchar_t kElevatedProcessDisabledKey[] =
-    L"Software\\Policies\\Yajime Project\\Yajime\\Preferences";
+    L"Software\\Policies\\magicant\\Yajime\\Preferences";
 #endif  // GOOGLE_JAPANESE_INPUT_BUILD
 #elif defined(__APPLE__)
 inline constexpr char kMozcServerName[] = kProductPrefix "Converter.app";
