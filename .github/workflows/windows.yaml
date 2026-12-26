@@ -106,9 +106,9 @@ jobs:
             --repository_cache="$env:RUNNER_TEMP\bazel_repo_cache" `
             --modify_execution_info=CppLink=+no-cache
 
-      - name: upload Mozc64.msi
+      - name: upload Yajime64.msi
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
         with:
-          name: Mozc64.msi
-          path: src/bazel-bin/win32/installer/Mozc64.msi
+          name: Yajime64.msi
+          path: src/bazel-bin/win32/installer/Yajime64.msi
           if-no-files-found: error
