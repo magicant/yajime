@@ -16,6 +16,16 @@ Yajime (yet another Japanese input method editor) は、歴史的仮名遣と現
 
 開発中のため、まだ普段の入力に使える段階ではありません。
 
+## 設定ファイルの置き場所
+
+Windows では、設定、ユーザー辞書、学習内容を次のフォルダーに保存します。
+
+```
+%USERPROFILE%\AppData\LocalLow\Yajime
+```
+
+本家の Mozc とは別の IME として扱われるため、設定や学習内容は共有されません。
+
 ## 制限
 
 - 促音と拗音は小書きだけに対応しています。「思って」は入力できますが、「思つて」は
