@@ -110,6 +110,20 @@ class ForwarderInfo:
         'GoogleJapaneseInput': 'Google 日本語入力',
     }[self.branding]
 
+  @property
+  def company_name(self) -> str:
+    return {
+        'Mozc': 'magicant',
+        'GoogleJapaneseInput': 'Google LLC',
+    }[self.branding]
+
+  @property
+  def product_copyright(self) -> str:
+    return {
+        'Mozc': 'Copyright 2026 magicant. Portions Copyright Google LLC.',
+        'GoogleJapaneseInput': 'Google LLC',
+    }[self.branding]
+
   def get_def_file_content_for_x64(self) -> str:
     return _get_def_file_content(self.x64_impl_dll_name)
 
@@ -124,7 +138,8 @@ class ForwarderInfo:
     original_file_name = self.forwarder_dll_name
     internal_name = str(pathlib.Path(original_file_name).stem)
     product_name = self.product_name
-    product_copyright = 'Google LLC'
+    company_name = self.company_name
+    product_copyright = self.product_copyright
 
     return '\n'.join([
         '#include "winres.h"',
@@ -147,7 +162,7 @@ class ForwarderInfo:
         '    BEGIN',
         '        BLOCK "041104b0"',
         '        BEGIN',
-        f'            VALUE "CompanyName", "{product_copyright}"',
+        f'            VALUE "CompanyName", "{company_name}"',
         f'            VALUE "FileDescription", "{file_description}"',
         f'            VALUE "FileVersion", "{dot_separated_versoin}"',
         f'            VALUE "InternalName", "{internal_name}"',
