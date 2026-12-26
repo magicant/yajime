@@ -1,0 +1,114 @@
+name: Windows 用インストーラーのビルド
+# Mozc の windows.yaml から、x64 用のインストーラーをビルドするジョブだけを残したもの。
+# https://github.com/google/mozc/blob/master/docs/build_mozc_in_windows.md
+
+# GitHub の Actions の画面から手動で実行する。プッシュでは動かない。
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # https://github.com/actions/runner-images/blob/main/images/windows/Windows2025-Readme.md
+    runs-on: windows-2025
+    timeout-minutes: 120
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          submodules: false
+          persist-credentials: false
+
+      - name: Exclude build directories from Windows Defender
+        shell: pwsh
+        run: |
+          if (Get-Command Add-MpPreference -ErrorAction SilentlyContinue) {
+            $paths = @(
+              $env:GITHUB_WORKSPACE,
+              $env:RUNNER_TEMP,
+              (Join-Path $env:USERPROFILE "_bazel_$env:USERNAME"),
+              (Join-Path $env:LOCALAPPDATA "bazelisk")
+            )
+            foreach ($path in $paths) {
+              if ($path) {
+                try {
+                  Add-MpPreference -ExclusionPath $path
+                } catch {
+                  Write-Warning "Failed to exclude $path from Windows Defender: $_"
+                }
+              }
+            }
+          }
+
+      - name: Try to restore update_deps cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: src/third_party_cache
+          key: update_deps-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('src/build_tools/update_deps.py') }}
+
+      # update_deps.py needs Python 3.14+ to use the smaller Zstandard archives.
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.14'
+
+      - name: Install Dependencies
+        shell: pwsh
+        working-directory: .\src
+        # This command uses src/third_party_cache as the download cache.
+        run: |
+          python build_tools/update_deps.py
+
+      - name: Try to restore Qt cache
+        id: qt-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: src/third_party/qt
+          key: qt-windows-2025-${{ hashFiles('src/build_tools/build_qt.py', 'src/build_tools/update_deps.py') }}
+
+      - name: Build Qt
+        if: steps.qt-cache.outputs.cache-hit != 'true'
+        shell: pwsh
+        working-directory: .\src
+        run: |
+          python build_tools/build_qt.py --release --confirm_license
+
+      # This is needed only for GitHub Actions where free disk space is quite limited.
+      - name: Delete Qt src to save disk space
+        if: steps.qt-cache.outputs.cache-hit != 'true'
+        shell: pwsh
+        working-directory: .\src
+        run: |
+          Remove-Item third_party\qt_src -Recurse -Force
+
+      - name: Try to restore Bazel repository cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: ${{ runner.temp }}/bazel_repo_cache
+          key: bazel-repo-windows-2025-build-${{ hashFiles('src/MODULE.bazel') }}
+
+      - name: Try to restore Bazel disk cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: ${{ runner.temp }}/bazel_disk_cache
+          key: bazel-disk-windows-2025-build_x64-${{ hashFiles('src/MODULE.bazel', 'src/.bazelrc', 'src/build_tools/build_qt.py', 'src/build_tools/update_deps.py') }}
+
+      - name: build artifacts
+        shell: pwsh
+        working-directory: .\src
+        env:
+          ANDROID_NDK_HOME: ""
+        run: |
+          bazelisk build package --config release_build `
+            --disk_cache="$env:RUNNER_TEMP\bazel_disk_cache" `
+            --repository_cache="$env:RUNNER_TEMP\bazel_repo_cache" `
+            --modify_execution_info=CppLink=+no-cache
+
+      - name: upload Mozc64.msi
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
+        with:
+          name: Mozc64.msi
+          path: src/bazel-bin/win32/installer/Mozc64.msi
+          if-no-files-found: error
