@@ -660,7 +660,7 @@ FAILED:	てきにくい	てきにくい	Prediction Expected 2	敵憎い	3.35.635
 FAILED:	こんびによる	コンビによる	Prediction Expected 2	コンビニ寄る	3.34.6239
 OK:	めがねかける	メガネかける	Prediction Expected 2	眼鏡かける	3.35.6354
 FAILED:	かささす	傘指す	Prediction Expected 2	傘さす	3.34.6239
-OK:	てあらう	て洗う	Prediction Expected 2	手洗う	3.34.6239
+FAILED:	てあらう	て洗う	Prediction Expected 2	手洗う	3.35.6354
 OK:	しゃしんとる	写真取る	Prediction Expected 2	写真撮る	3.34.6239
 OK:	しごといく	仕事行く	Prediction Expected 2	仕事行く	3.34.6239
 OK:	いすすわる	椅子座る	Prediction Expected 2	椅子座る	3.34.6239
