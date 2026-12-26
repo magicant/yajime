@@ -95,6 +95,14 @@ jobs:
           path: ${{ runner.temp }}/bazel_disk_cache
           key: bazel-disk-windows-2025-build_x64-${{ hashFiles('src/MODULE.bazel', 'src/.bazelrc', 'src/build_tools/build_qt.py', 'src/build_tools/update_deps.py') }}
 
+      # 通し番号には、このワークフローの実行回数を使う。
+      - name: Set the version number
+        shell: pwsh
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          python yajime/set_version.py ${{ github.run_number }}
+
       - name: build artifacts
         shell: pwsh
         working-directory: .\src
