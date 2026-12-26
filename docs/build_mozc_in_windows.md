@@ -124,7 +124,7 @@ type `ms-settings:appsfeatures-app`, run the following command in the terminal:
 start ms-settings:appsfeatures-app
 ```
 
-Then, uninstall `Mozc` from the list of installed applications.
+Then, uninstall `Yajime` from the list of installed applications.
 
 ### Cross compilation
 
@@ -176,12 +176,12 @@ bazelisk test ... --build_tests_only -c dbg
 
 GitHub Actions are already set up in
 [windows.yaml](../.github/workflows/windows.yaml). With that, you can build and
-install Mozc with your own commit as follows.
+install Yajime with your own commit as follows.
 
-1.  Fork https://github.com/google/mozc to your GitHub repository.
+1.  Fork https://github.com/magicant/yajime to your GitHub repository.
 2.  Push a new commit to your own fork.
-3.  Click "Actions" tab on your fork.
-4.  Wait until the action triggered by your commit succeeds.
+3.  Click "Actions" tab on your fork, and run the workflow manually.
+4.  Wait until the workflow run succeeds.
 5.  Download `Yajime64.msi` from the action result page.
 6.  Install `Yajime64.msi`.
 
@@ -196,7 +196,7 @@ even if downloaded from https://github.com/google/mozc/.
     [recent successful Windows runs](https://github.com/google/mozc/actions/workflows/windows.yaml?query=is%3Asuccess)
     in the google/mozc repository.
 3.  Find an action from the last 90 days and click it.
-4.  Download `Yajime64.msi` from the action result page if you are using 64-bit
+4.  Download `Mozc64.msi` from the action result page if you are using 64-bit
     Windows.
 
 --------------------------------------------------------------------------------
