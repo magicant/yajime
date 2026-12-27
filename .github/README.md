@@ -43,7 +43,11 @@ Windows では、設定、ユーザー辞書、学習内容を次のフォルダ
 
 ## 意見や提案
 
-意見や提案の送り方は [CONTRIBUTING.md](../CONTRIBUTING.md) にあります。
+Yajime は、作者が自分で使ふことを主な目的として作ってゐます。そのため、外部からの
+issue と pull request は受け付けてゐません。
+
+意見や提案、不具合や誤変換の報告は、
+[Discussions](https://github.com/magicant/yajime/discussions) にお寄せください。
 
 ## 文書
 
