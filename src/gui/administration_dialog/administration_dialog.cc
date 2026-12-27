@@ -31,12 +31,10 @@
 
 #include <QMessageBox>
 
-#include "base/port.h"
 #include "gui/base/util.h"
 
 #ifdef _WIN32
 #include "base/run_level.h"
-#include "gui/base/stats_config_util.h"
 #include "win32/cache_service/cache_service_manager.h"
 #endif  // _WIN32
 
@@ -55,20 +53,7 @@ AdministrationDialog::AdministrationDialog()
   connect(AdministrationDialogbuttonBox, SIGNAL(clicked(QAbstractButton*)),
           this, SLOT(clicked(QAbstractButton*)));
 
-  // When clicking these messages, CheckBoxs corresponding
-  // to them should be toggled.
-  // We cannot use connect/slot as QLabel doesn't define
-  // clicked slot by default.
-  usageStatsMessage->installEventFilter(this);
-
 #ifdef _WIN32
-
-  if constexpr (port::IsChannelDev()) {
-    usageStatsCheckBox->setEnabled(false);
-  }
-
-  usageStatsCheckBox->setChecked(StatsConfigUtil::IsEnabled());
-
   ElevatedProcessDisabledcheckBox->setChecked(
       RunLevel::GetElevatedProcessDisabled());
 
@@ -101,15 +86,6 @@ void AdministrationDialog::clicked(QAbstractButton* button) {
   switch (AdministrationDialogbuttonBox->buttonRole(button)) {
     case QDialogButtonBox::ApplyRole:
     case QDialogButtonBox::AcceptRole:
-      if (!StatsConfigUtil::SetEnabled(usageStatsCheckBox->isChecked())) {
-        QMessageBox::critical(
-            this, dialog_title_,
-            tr("Failed to change the configuration of "
-               "usage statistics and crash report. "
-               "Administrator privilege is required to change the "
-               "configuration."));
-      }
-
       if (CanStartService()) {
         bool result = false;
         if (CacheServiceEnabledcheckBox->isChecked()) {
@@ -146,18 +122,6 @@ void AdministrationDialog::clicked(QAbstractButton* button) {
       break;
   }
 #endif  // _WIN32
-}
-
-// Catch MouseButtonRelease event to toggle the CheckBoxes
-bool AdministrationDialog::eventFilter(QObject* obj, QEvent* event) {
-  if (event->type() == QEvent::MouseButtonRelease) {
-    if (obj == usageStatsMessage) {
-      if constexpr (!port::IsChannelDev()) {
-        usageStatsCheckBox->toggle();
-      }
-    }
-  }
-  return QObject::eventFilter(obj, event);
 }
 }  // namespace gui
 }  // namespace mozc
