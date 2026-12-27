@@ -70,8 +70,9 @@ QString ReplaceString(const QString &str) {
   Replace(replaced, "[ForumName]", QObject::tr("product forum"));
 #else  // GOOGLE_JAPANESE_INPUT_BUILD
   Replace(replaced, "[ProductUrl]", "https://github.com/magicant/yajime");
-  Replace(replaced, "[ForumUrl]", "https://github.com/magicant/yajime/issues");
-  Replace(replaced, "[ForumName]", QObject::tr("issues"));
+  Replace(replaced, "[ForumUrl]",
+          "https://github.com/magicant/yajime/discussions");
+  Replace(replaced, "[ForumName]", QObject::tr("Discussions"));
 #endif  // GOOGLE_JAPANESE_INPUT_BUILD
 
   const std::string credit_filepath =
