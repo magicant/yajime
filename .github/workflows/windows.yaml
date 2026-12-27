@@ -95,7 +95,7 @@ jobs:
           path: ${{ runner.temp }}/bazel_disk_cache
           key: bazel-disk-windows-2025-build_x64-${{ hashFiles('src/MODULE.bazel', 'src/.bazelrc', 'src/build_tools/build_qt.py', 'src/build_tools/update_deps.py') }}
 
-      # 通し番号には、このワークフローの実行回数を使う。
+      # 通し番号には、このワークフローの実行回数を使ふ。
       - name: Set the version number
         shell: pwsh
         env:

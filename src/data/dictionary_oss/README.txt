@@ -110,10 +110,10 @@ Public Domain Dataです。使用・変更・配布に関しては一切の制�
 -------------------------------------------------------------------------------
 dictionary_hist.txt (歴史的仮名遣の辞書)
 
-dictionary_hist.txt は Yajime で加えたもので、Mozc には含まれない。
+dictionary_hist.txt は Yajime で加へたもので、Mozc には含まれない。
 dictionary00.txt から dictionary09.txt までの項目の読みと表記を歴史的仮名遣に
-直して作ったものなので、元の辞書と同じ上記のライセンスに従う。
+直して作ったものなので、元の辞書と同じ上記のライセンスに従ふ。
 
-仮名遣を決めるために、青空文庫 (https://www.aozora.gr.jp/) で公開されている、
+仮名遣を決めるために、青空文庫 (https://www.aozora.gr.jp/) で公開されてゐる、
 著作権の保護期間が満了した作品のふりがなと用例を参照した。
 作り方は yajime/README.md を参照のこと。

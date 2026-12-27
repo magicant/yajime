@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""青空文庫の作品から、evaluate.py で使う例文を作る。
+"""青空文庫の作品から、evaluate.py で使ふ例文を作る。
 
-使い方: make_sentences.py <作品のディレクトリ> <UniDic のディレクトリ> <出力先>
+使ひ方: make_sentences.py <作品のディレクトリ> <UniDic のディレクトリ> <出力先>
 
 次のものが必要である。
 
@@ -90,7 +90,7 @@ def read_clause(tagger, clause, readings):
     while node:
         if node.surface:
             f = next(csv.reader([node.feature]))
-            # 未知語、文語、固有名詞、記号を含むものは使わない
+            # 未知語、文語、固有名詞、記号を含むものは使はない
             if (len(f) <= FORM or f[CONJUGATION].startswith('文語')
                     or f[1] == '固有名詞' or f[0] == '補助記号'):
                 return None
