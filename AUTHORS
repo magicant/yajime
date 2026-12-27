@@ -1,4 +1,5 @@
-# This is the official list of Mozc authors for copyright purposes.
+# This is the official list of Yajime authors for copyright purposes.
+# Yajime is based on Mozc, so this list includes the authors of Mozc.
 # This file is distinct from the CONTRIBUTORS files.
 # See the latter for an explanation.
 
@@ -7,3 +8,4 @@
 # The email address is not required for organizations.
 
 Google Inc.
+magicant <magicant@wonderwand.net>
