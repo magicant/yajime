@@ -1,78 +1,68 @@
-[Mozc - a Japanese Input Method Editor designed for multi-platform](https://github.com/google/mozc)
-===================================
+# Yajime
 
-Copyright 2010-2026 Google LLC
+Yajime (yet another Japanese input method editor) は、歴史的仮名遣と現代仮名遣の
+両方で入力できる日本語 IME です。
+[Mozc](https://github.com/google/mozc) に歴史的仮名遣の辞書を加えて作っています。
 
-Mozc is a Japanese Input Method Editor (IME) designed for multi-platform such as
-Android OS, Apple macOS, Chromium OS, GNU/Linux and Microsoft Windows.  This
-OpenSource project originates from
-[Google Japanese Input](http://www.google.com/intl/ja/ime/).
+入力した読みの仮名遣が、そのまま変換結果の仮名遣になります。入力モードを
+切り替える必要はありません。
 
-Mozc is not an officially supported Google product.
+| 入力 | 変換結果 |
+|---|---|
+| おもう | 思う |
+| おもふ | 思ふ |
+| きょうはいいてんきでしょう | 今日はいい天気でしょう |
+| けふはいいてんきでせう | 今日はいい天気でせう |
 
-Build Status
-------------
+開発中のため、まだ普段の入力に使える段階ではありません。
 
-| Linux | Windows | macOS | Android lib |
-|:-----:|:-------:|:-----:|:-----------:|
-| [![Linux](https://github.com/google/mozc/actions/workflows/linux.yaml/badge.svg)](https://github.com/google/mozc/actions/workflows/linux.yaml) | [![Windows](https://github.com/google/mozc/actions/workflows/windows.yaml/badge.svg)](https://github.com/google/mozc/actions/workflows/windows.yaml) | [![macOS](https://github.com/google/mozc/actions/workflows/macos.yaml/badge.svg)](https://github.com/google/mozc/actions/workflows/macos.yaml) | [![Android lib](https://github.com/google/mozc/actions/workflows/android.yaml/badge.svg)](https://github.com/google/mozc/actions/workflows/android.yaml) |
+## 設定ファイルの置き場所
 
+Windows では、設定、ユーザー辞書、学習内容を次のフォルダーに保存します。
 
-What's Mozc?
-------------
-For historical reasons, the project name *Mozc* has two different meanings:
+```
+%USERPROFILE%\AppData\LocalLow\Yajime
+```
 
-1. Internal code name of Google Japanese Input that is still commonly used
-   inside Google.
-2. Project name to release a subset of Google Japanese Input in the form of
-   source code under OSS license without any warranty nor user support.
+本家の Mozc とは別の IME として扱われるため、設定や学習内容は共有されません。
 
-In this repository, *Mozc* means the second definition unless otherwise noted.
+## 更新方法
 
-Detailed differences between Google Japanese Input and Mozc are described in [About Branding](docs/about_branding.md).
+新しい `Yajime64.msi` を実行すると、今入っている版に上書きされます。アンインストールは
+不要で、設定や学習内容は残ります。再起動を求められたら再起動してください。
 
-Build Instructions
-------------------
+バージョン番号は「年.月.通し番号」の形です。例えば 26.12.3 は、2026 年 12 月に
+ビルドした通算 3 番目の版です。
 
-* [How to build Mozc for Android](docs/build_mozc_for_android.md): for Android library (`libmozc.so`)
-* [How to build Mozc for Linux](docs/build_mozc_for_linux.md): for Linux desktop
-* [How to build Mozc for macOS](docs/build_mozc_in_osx.md): for macOS build
-* [How to build Mozc for Windows](docs/build_mozc_in_windows.md): for Windows
+## 制限
 
-Release Plan
-------------
+- 促音と拗音は小書きだけに対応しています。「思って」は入力できますが、「思つて」は
+  正しく変換できないことがあります。
+- 漢語の字音仮名遣 (「くわんけい」など) は、一部の語だけに対応しています。
+- 旧字体には対応していません。
 
-tl;dr. **There is no stable version.**
+## 意見や提案
 
-As described in [About Branding](docs/about_branding.md) page, Google does
-not promise any official QA for OSS Mozc project.  Because of this,
-Mozc does not have a concept of *Stable Release*.  Instead we change version
-number every time when we introduce non-trivial change.  If you are
-interested in packaging Mozc source code, or developing your own products
-based on Mozc, feel free to pick up any version.  They should be equally
-stable (or equally unstable) in terms of no official QA process.
+Yajime は、作者が自分で使ふことを主な目的として作ってゐます。そのため、外部からの
+issue と pull request は受け付けてゐません。
 
-[Release History](docs/release_history.md) page may have additional
-information and useful links about recent changes.
+意見や提案、不具合や誤変換の報告は、
+[Discussions](https://github.com/magicant/yajime/discussions) にお寄せください。
 
-License
--------
+## 文書
 
-All Mozc code written by Google is released under
-[The BSD 3-Clause License](http://opensource.org/licenses/BSD-3-Clause).
-For third party code under [src/third_party](src/third_party) directory,
-see each sub directory to find the copyright notice.  Note also that
-outside [src/third_party](src/third_party) following directories contain
-third party code.
+- [辞書の作り方と精度の測り方](yajime/README.md)
+- [Windows でのビルド方法](docs/build_mozc_in_windows.md) (Mozc の文書、英語)
 
-### [src/data/dictionary_oss/](src/data/dictionary_oss)
-Mixed.
-See [src/data/dictionary_oss/README.txt](src/data/dictionary_oss/README.txt)
+## ライセンス
 
-### [src/data/test/dictionary/](src/data/test/dictionary)
-The same as [src/data/dictionary_oss/](src/data/dictionary_oss).
-See [src/data/dictionary_oss/README.txt](src/data/dictionary_oss/README.txt)
+Mozc と同じ [3 条項 BSD ライセンス](LICENSE)です。ただし、第三者が作った次の部分には、
+それぞれのライセンスが適用されます。
 
-### [src/data/test/stress_test/](src/data/test/stress_test)
-Public Domain.  See the comment in
-[src/data/test/stress_test/sentences.txt](src/data/test/stress_test/sentences.txt)
+- [src/data/dictionary_oss](src/data/dictionary_oss): 辞書。複数のライセンスが混在。
+  詳細は [README.txt](src/data/dictionary_oss/README.txt) を参照。
+- [src/data/test/dictionary](src/data/test/dictionary): テスト用の辞書。上の辞書と同じ。
+- [src/data/test/stress_test](src/data/test/stress_test): テスト用の文章。パブリックドメイン。
+  詳細は [sentences.txt](src/data/test/stress_test/sentences.txt) を参照。
+
+Yajime は Google の製品ではなく、Google とは関係ありません。
