@@ -1,32 +1,7 @@
-# Contributing Guide
+# 意見や提案について
 
-## Before you begin
+Yajime は、作者が自分で使ふことを主な目的として作ってゐる日本語 IME です。
+そのため、外部からの issue と pull request は受け付けてゐません。
 
-### Sign our Contributor License Agreement
-
-Contributions to this project must be accompanied by a
-[Contributor License Agreement](https://cla.developers.google.com/about) (CLA).
-You (or your employer) retain the copyright to your contribution; this simply
-gives us permission to use and redistribute your contributions as part of the
-project.
-
-If you or your current employer have already signed the Google CLA (even if it
-was for a different project), you probably don't need to do it again.
-
-Visit <https://cla.developers.google.com/> to see your current agreements or to
-sign a new one.
-
-## Coding style guide
-
-The Mozc project follows Google Style Guide. Your PR is also requested to follow
-the style guide.
-
-https://google.github.io/styleguide/
-
-## Policies on Vocabulary and Conversion Results
-
-Please refer to [Vocabulary Policy](VOCABULARY_POLICY.md) before submitting
-suggestions or issues regarding language models, vocabularies (dictionary data),
-or conversion results. We accept such suggestions exclusively through dedicated
-forms, and do not engage in individual discussions or accept Pull Requests on
-these topics.
+意見や提案、不具合や誤変換の報告は、
+[Discussions](https://github.com/magicant/yajime/discussions) にお寄せください。
