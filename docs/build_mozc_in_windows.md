@@ -1,8 +1,6 @@
-# How to build Mozc in Windows
+# How to build Yajime in Windows
 
 <!-- disableFinding(LINK_RELATIVE_G3DOC) -->
-
-[![Windows](https://github.com/google/mozc/actions/workflows/windows.yaml/badge.svg)](https://github.com/google/mozc/actions/workflows/windows.yaml)
 
 ## Summary
 
@@ -10,15 +8,19 @@ If you are unsure about what the following commands do, please review the
 descriptions below to understand the operations before running them.
 
 ```
-git clone https://github.com/google/mozc.git
-cd mozc\src
+git clone https://github.com/magicant/yajime.git
+cd yajime\src
 
 python build_tools/update_deps.py
 python build_tools/build_qt.py --release --confirm_license
+python ../yajime/set_version.py 1
 bazelisk build package --config release_build
 
 python build_tools/open.py bazel-bin/win32/installer/Yajime64.msi
 ```
+
+If Yajime is already installed, replace `1` as described in
+[Set the version number](#set-the-version-number).
 
 > [!TIP]
 >
@@ -33,7 +35,7 @@ python build_tools/open.py bazel-bin/win32/installer/Yajime64.msi
 
 ### Software Requirements
 
-Building Mozc on Windows requires the following software.
+Building Yajime on Windows requires the following software.
 
 *   [Visual Studio 2022 Community Edition](https://visualstudio.microsoft.com/downloads/#visual-studio-community-2022)
     with the following components.
@@ -48,15 +50,15 @@ Building Mozc on Windows requires the following software.
 
 > [!TIP]
 >
-> The following Visual Studio components can be skipped if you do not build Mozc
-> for ARM64.
+> The following Visual Studio components can be skipped if you do not build
+> Yajime for ARM64.
 >
 >  *   MSVC v143 - VS 2022 C++ ARM64/ARM64EC build tools (Latest)
 >  *   C++ ATL for latest v143 build tools (ARM64/ARM64EC)
 
 > [!TIP]
 >
-> Visual Studio 2026 Community Edition is also supported to build Mozc. When
+> Visual Studio 2026 Community Edition is also supported to build Yajime. When
 > both VS 2022 and 2026 are installed, VS 2022 will be used.
 
 > [!NOTE]
@@ -67,8 +69,8 @@ Building Mozc on Windows requires the following software.
 ### Download the repository from GitHub
 
 ```
-git clone https://github.com/google/mozc.git
-cd mozc\src
+git clone https://github.com/magicant/yajime.git
+cd yajime\src
 ```
 
 Hereafter you can do all the operations without changing directory.
@@ -98,27 +100,47 @@ python build_tools/build_qt.py --release --confirm_license
 If you would like to manually confirm the Qt license, omit the
 `--confirm_license` option.
 
-### Build Mozc
+### Set the version number
 
-Assuming `bazelisk` is in your `%PATH%`, run the following command to build Mozc
-for Windows.
+```
+python ../yajime/set_version.py 1
+```
+
+This rewrites `src/version.bzl` so that the version number becomes
+`year.month.number` (for example, `26.12.1`), where `number` is a serial number
+you choose. Without this step, the version number stays that of Mozc, which is
+lower than `year.month.number`.
+
+If Yajime is already installed, choose a number that makes the version higher
+than the installed one, and increase it every time you rebuild. The installer
+refuses to replace a newer version, and it does not update the installed files
+when the version is the same.
+
+Do not commit the change to `src/version.bzl`. To undo it, run
+`git restore version.bzl`.
+
+### Build Yajime
+
+Assuming `bazelisk` is in your `%PATH%`, run the following command to build
+Yajime for Windows.
 
 ```
 bazelisk build package --config release_build
 ```
 
-#### Install Mozc
+#### Install Yajime
 
-After building Mozc, run the following command to install it:
+After building Yajime, run the following command to install it:
 
 ```
 python build_tools/open.py bazel-bin/win32/installer/Yajime64.msi
 ```
 
-#### Uninstall Mozc
+#### Uninstall Yajime
 
-To Uninstall Mozc, press <kbd>Win</kbd>+<kbd>R</kbd> to open the Run dialog and
-type `ms-settings:appsfeatures-app`, run the following command in the terminal:
+To uninstall Yajime, press <kbd>Win</kbd>+<kbd>R</kbd> to open the Run dialog
+and type `ms-settings:appsfeatures-app`, or run the following command in the
+terminal:
 
 ```
 start ms-settings:appsfeatures-app
@@ -187,17 +209,9 @@ install Yajime with your own commit as follows.
 
 Files on the GitHub Actions page remain available for up to 90 days.
 
-You can also find Mozc Installers for Windows in the google/mozc repository.
-Please keep in mind that Mozc is not an officially supported Google product,
-even if downloaded from https://github.com/google/mozc/.
-
-1.  Sign in GitHub.
-2.  Check
-    [recent successful Windows runs](https://github.com/google/mozc/actions/workflows/windows.yaml?query=is%3Asuccess)
-    in the google/mozc repository.
-3.  Find an action from the last 90 days and click it.
-4.  Download `Mozc64.msi` from the action result page if you are using 64-bit
-    Windows.
+The third part of the version number is the number of times the workflow has run
+in your fork. If the installer reports that a newer version is already
+installed, uninstall Yajime before installing yours.
 
 --------------------------------------------------------------------------------
 
