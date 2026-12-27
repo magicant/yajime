@@ -19,6 +19,9 @@ bazelisk build package --config release_build
 python build_tools/open.py bazel-bin/win32/installer/Yajime64.msi
 ```
 
+If Yajime is already installed, replace `1` as described in
+[Set the version number](#set-the-version-number).
+
 > [!TIP]
 >
 > You can also download `Yajime64.msi` from GitHub Actions. Check
@@ -47,8 +50,8 @@ Building Yajime on Windows requires the following software.
 
 > [!TIP]
 >
-> The following Visual Studio components can be skipped if you do not build Yajime
-> for ARM64.
+> The following Visual Studio components can be skipped if you do not build
+> Yajime for ARM64.
 >
 >  *   MSVC v143 - VS 2022 C++ ARM64/ARM64EC build tools (Latest)
 >  *   C++ ATL for latest v143 build tools (ARM64/ARM64EC)
@@ -104,11 +107,17 @@ python ../yajime/set_version.py 1
 ```
 
 This rewrites `src/version.bzl` so that the version number becomes
-`year.month.number`, where `number` is the argument. Without this step, the
-version number is that of Mozc, which is lower than that of any Yajime release,
-and the installer refuses to replace a newer version of Yajime. When Yajime is
-already installed, choose a number that makes the version higher than the
-installed one.
+`year.month.number` (for example, `26.12.1`), where `number` is a serial number
+you choose. Without this step, the version number stays that of Mozc, which is
+lower than `year.month.number`.
+
+If Yajime is already installed, choose a number that makes the version higher
+than the installed one, and increase it every time you rebuild. The installer
+refuses to replace a newer version, and it does not update the installed files
+when the version is the same.
+
+Do not commit the change to `src/version.bzl`. To undo it, run
+`git restore version.bzl`.
 
 ### Build Yajime
 
@@ -129,8 +138,9 @@ python build_tools/open.py bazel-bin/win32/installer/Yajime64.msi
 
 #### Uninstall Yajime
 
-To uninstall Yajime, press <kbd>Win</kbd>+<kbd>R</kbd> to open the Run dialog and
-type `ms-settings:appsfeatures-app`, run the following command in the terminal:
+To uninstall Yajime, press <kbd>Win</kbd>+<kbd>R</kbd> to open the Run dialog
+and type `ms-settings:appsfeatures-app`, or run the following command in the
+terminal:
 
 ```
 start ms-settings:appsfeatures-app
@@ -198,6 +208,10 @@ install Yajime with your own commit as follows.
 6.  Install `Yajime64.msi`.
 
 Files on the GitHub Actions page remain available for up to 90 days.
+
+The third part of the version number is the number of times the workflow has run
+in your fork. If the installer reports that a newer version is already
+installed, uninstall Yajime before installing yours.
 
 --------------------------------------------------------------------------------
 
