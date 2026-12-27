@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """青空文庫の作品を取得し、本文とふりがなを取り出す。
 
-使い方: aozora.py <保存先のディレクトリ>
+使ひ方: aozora.py <保存先のディレクトリ>
 
-works.tsv に載っている作品を取得する。すべて著作権の保護期間が満了している。
+works.tsv に載ってゐる作品を取得する。すべて著作権の保護期間が満了してゐる。
 """
 
 import collections
@@ -39,7 +39,7 @@ def fetch(directory):
             path.write_bytes(data)
             time.sleep(0.1)
 
-    # 青空文庫に負荷をかけないように、同時接続数を抑える。
+    # 青空文庫に負荷をかけないやうに、同時接続数を抑へる。
     with concurrent.futures.ThreadPoolExecutor(4) as executor:
         list(executor.map(get, works()))
 
@@ -47,7 +47,7 @@ def fetch(directory):
 def _split_authors(rows):
     """旧仮名の作品を、著者ごとに「評価」「調整」「辞書」の三つに分ける。
 
-    同じ著者の文章が辞書の作成と評価の両方に使われないようにするため。
+    同じ著者の文章が辞書の作成と評価の両方に使はれないやうにするため。
     """
     authors = sorted({w['著者'] for w in rows if w['区分'] == '旧仮名'})
     random.Random(7).shuffle(authors)
@@ -59,7 +59,7 @@ def load(directory):
     """{区分: ふりがなの Counter} と {区分: [(著者, 作品名, 本文)]} を返す。
 
     区分は、辞書・調整・評価 (以上は旧仮名) と新仮名の四つ。ふりがなは、
-    (漢字, 読み) ごとの出現回数を数えたもの。
+    (漢字, 読み) ごとの出現回数を数へたもの。
     """
     rows = works()
     test, dev = _split_authors(rows)

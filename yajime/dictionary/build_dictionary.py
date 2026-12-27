@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Mozc の辞書と青空文庫の用例から、歴史的仮名遣の辞書を作る。
 
-使い方: build_dictionary.py <青空文庫の作品を保存したディレクトリ>
+使ひ方: build_dictionary.py <青空文庫の作品を保存したディレクトリ>
 
 作品は先に aozora.py で取得しておく。結果は
 src/data/dictionary_oss/dictionary_hist.txt に書き込む。
@@ -64,7 +64,7 @@ class Dictionary:
 HA_ENDINGS = [
     ('未然ウ接続', 'おう', 'はう'), ('未然ウ接続', 'お', 'は'), ('未然形', 'わ', 'は'),
     ('連用形', 'い', 'ひ'), ('基本形', 'う', 'ふ'), ('仮定形', 'え', 'へ'), ('命令', 'え', 'へ')]
-# 語幹の仮名遣も変わる五段・ワ行の動詞
+# 語幹の仮名遣も変はる五段・ワ行の動詞
 HA_STEMS = {'にお': 'にほ', 'おお': 'おほ', 'よそお': 'よそほ', 'うるお': 'うるほ'}
 O_TO_A = dict(zip('おこごそぞとどのほぼぽもよろ', 'あかがさざただなはばぱまやら'))
 AUXILIARIES = {
@@ -74,14 +74,14 @@ PARTICLES = {'ずつ': 'づつ', 'じゃ': 'ぢゃ', 'じゃあ': 'ぢゃあ', '
 
 
 def convert_ha_stem(stem):
-    """五段・ワ行の動詞の語幹を直す。仮名遣が変わるかもしれない語幹には None を返す。"""
+    """五段・ワ行の動詞の語幹を直す。仮名遣が変はるかもしれない語幹には None を返す。"""
     if stem in HA_STEMS:
         return HA_STEMS[stem]
     return None if re.search('.[あいうえおわ]', stem) else stem
 
 
 def has_inner_kana(value):
-    """「言い合う」のように、漢字の間に仮名があるかどうか。"""
+    """「言い合う」のやうに、漢字の間に仮名があるかどうか。"""
     return bool(re.search('[ぁ-ん][^ぁ-ん]', value)) and bool(re.search('[^ぁ-ん]', value))
 
 
@@ -204,7 +204,7 @@ class Readings:
         self.table = collections.defaultdict(collections.Counter)
         for (kanji, key), n in ruby.items():
             self._add(kanji, key, n)
-            # 古い作品のふりがなは促音・拗音も大書きなので、小書きの読みも加える。
+            # 古い作品のふりがなは促音・拗音も大書きなので、小書きの読みも加へる。
             for yoon in YOON:
                 if yoon in key:
                     small = yoon[0] + yoon[1].translate(str.maketrans('やゆよ', 'ゃゅょ'))
@@ -232,7 +232,7 @@ class Readings:
             best, total = max(found, key=found.get), sum(found.values())
             if found[best] >= total * 0.5 and (total >= 2 or len(kanji) > 1):
                 return best
-        # 漢字 2 字の語は、1 字ずつの読みをつなげてみる
+        # 漢字 2 字の語は、1 字づつの読みをつなげてみる
         if len(kanji) == 2 and not small:
             for i in range(1, len(modern)):
                 a, b = self._get(kanji[0], modern[:i]), self._get(kanji[1], modern[i:])
@@ -287,7 +287,7 @@ def spellings(s, initial):
 
 
 def count_strings(text, strings):
-    """text に現れる strings の各文字列の回数を数える。長さは 10 文字まで。"""
+    """text に現れる strings の各文字列の回数を数へる。長さは 10 文字まで。"""
     by_length = collections.defaultdict(set)
     for s in strings:
         by_length[len(s)].add(s)
@@ -325,7 +325,7 @@ def add_by_corpus(entries, pos, ruby, text, out):
             total = 1
             for o in options:
                 total *= len(o)
-            # 仮名だけの短い語は、別の語の一部と区別できないので扱わない
+            # 仮名だけの短い語は、別の語の一部と区別できないので扱はない
             if not 0 < total <= MAX_VARIANTS or (len(parts) == 1 and len(e.value) < 3):
                 continue
             candidates = list(itertools.product(*options))
@@ -355,7 +355,7 @@ def adjust_cost(key, cost):
     # 「には」「かは」「いへ」など、助詞の「は」「へ」と同じ仮名を含む短い語
     if len(key) <= 3 and re.search('.[はへ]', key):
         cost += 1000 if len(key) == 2 or key[-1] in 'はへ' else 500
-    # 「をかす」など、助詞の「を」と同じ仮名で始まる語。よく使う語は除く
+    # 「をかす」など、助詞の「を」と同じ仮名で始まる語。よく使ふ語は除く
     if (key[0] == 'を' and key != 'を'
             and not re.match('をんな|をとこ|をぢ|をば|をり|をる|をれ|をら|をさな', key)):
         cost += 2000

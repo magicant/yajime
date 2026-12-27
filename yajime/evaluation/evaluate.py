@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """変換の精度を測る。
 
-使い方: evaluate.py <converter_main> <mozc.data> <例文のファイル>...
+使ひ方: evaluate.py <converter_main> <mozc.data> <例文のファイル>...
 
 例文のファイルは、読みと正しい変換結果をタブで区切ったもの。先頭の 1 行は見出し。
 文節ごとの第 1 候補をつないだものを変換結果とみなし、正しい変換結果と完全に
@@ -18,7 +18,7 @@ import tempfile
 
 def convert(converter, data, keys):
     """読みのリストを変換し、第 1 候補のリストを返す。"""
-    with tempfile.TemporaryDirectory() as profile:  # 学習の影響を受けないようにする
+    with tempfile.TemporaryDirectory() as profile:  # 学習の影響を受けないやうにする
         result = subprocess.run(
             [converter, f'--engine_data_path={data}', f'--user_profile_dir={profile}',
              '--max_candidates_to_show=1'],
