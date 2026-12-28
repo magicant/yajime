@@ -338,6 +338,38 @@ mozc_cc_test(
 )
 
 mozc_cc_library(
+    name = "input_mode_icon",
+    srcs = ["input_mode_icon.cc"],
+    hdrs = ["input_mode_icon.h"],
+    features = features_gdi(),
+    tags = MOZC_TAGS.WIN_ONLY,
+    target_compatible_with = ["@platforms//os:windows"],
+    visibility = ["//win32/tip:__subpackages__"],
+    deps = [
+        "//bazel/win32:gdi32",
+        "//bazel/win32:user32",
+        "@com_microsoft_wil//:wil",
+    ],
+)
+
+mozc_cc_test(
+    name = "input_mode_icon_test",
+    srcs = ["input_mode_icon_test.cc"],
+    features = features_gdi(),
+    tags = MOZC_TAGS.WIN_ONLY,
+    target_compatible_with = ["@platforms//os:windows"],
+    deps = [
+        ":input_mode_icon",
+        "//base/win32:wide_char",
+        "//base/win32:win_font_test_helper",
+        "//bazel/win32:gdi32",
+        "//bazel/win32:user32",
+        "//testing:gunit_main",
+        "@com_microsoft_wil//:wil",
+    ],
+)
+
+mozc_cc_library(
     name = "omaha_util",
     srcs = ["omaha_util.cc"],
     hdrs = ["omaha_util.h"],

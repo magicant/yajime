@@ -393,6 +393,7 @@ mozc_cc_library(
         "//base/win32:com",
         "//base/win32:com_implements",
         "//bazel/win32:user32",
+        "//win32/base:input_mode_icon",
         "//win32/base:tsf_profile",
         "@com_microsoft_wil//:wil",
     ],
