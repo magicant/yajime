@@ -63,6 +63,8 @@ namespace {
 
 constexpr char kDefaultPreeditTableFile[] = "system://romanji-hiragana.tsv";
 constexpr char kRomajiPreeditTableFile[] = "system://romanji-hiragana.tsv";
+constexpr char kMagicantRomajiPreeditTableFile[] =
+    "system://romanji-hiragana_magicant.tsv";
 // Table for Kana combinations like "か゛" → "が".
 constexpr char kKanaCombinationTableFile[] = "system://kana.tsv";
 
@@ -146,6 +148,29 @@ constexpr absl::string_view kSquareOpen = "[";
 constexpr absl::string_view kSquareClose = "]";
 constexpr absl::string_view kMiddleDot = "・";
 
+// static
+config::Config::RomanTable Table::GetEffectiveRomanTable(
+    const config::Config& config) {
+  if (config.roman_table() == config::Config::ROMAN_TABLE_CUSTOM &&
+      config.custom_roman_table().empty()) {
+    return config::Config::ROMAN_TABLE_STANDARD;
+  }
+  return config.roman_table();
+}
+
+// static
+const char* Table::GetRomanTableFileName(
+    const config::Config::RomanTable roman_table) {
+  switch (roman_table) {
+    case config::Config::ROMAN_TABLE_MAGICANT:
+      return kMagicantRomajiPreeditTableFile;
+    case config::Config::ROMAN_TABLE_CUSTOM:
+    case config::Config::ROMAN_TABLE_STANDARD:
+    default:
+      return kRomajiPreeditTableFile;
+  }
+}
+
 bool Table::InitializeWithRequestAndConfig(const commands::Request& request,
                                            const config::Config& config) {
   case_sensitive_ = false;
@@ -225,10 +250,13 @@ bool Table::InitializeWithRequestAndConfig(const commands::Request& request,
   }
   switch (config.preedit_method()) {
     case config::Config::ROMAN:
-      result = (config.has_custom_roman_table() &&
-                !config.custom_roman_table().empty())
-                   ? LoadFromString(config.custom_roman_table())
-                   : LoadFromFile(kRomajiPreeditTableFile);
+      if (const config::Config::RomanTable roman_table =
+              GetEffectiveRomanTable(config);
+          roman_table == config::Config::ROMAN_TABLE_CUSTOM) {
+        result = LoadFromString(config.custom_roman_table());
+      } else {
+        result = LoadFromFile(GetRomanTableFileName(roman_table));
+      }
       break;
     case config::Config::KANA:
       result = LoadFromFile(kRomajiPreeditTableFile);
@@ -585,14 +613,16 @@ std::shared_ptr<const Table> TableManager::GetTable(
     const mozc::commands::Request& request,
     const mozc::config::Config& config) {
   // calculate the hash depending on the request and the config
-  const size_t hash =
-      absl::HashOf(request.special_romanji_table(), config.preedit_method(),
-                   config.punctuation_method(), config.symbol_method());
+  const config::Config::RomanTable roman_table =
+      Table::GetEffectiveRomanTable(config);
+  const size_t hash = absl::HashOf(
+      request.special_romanji_table(), config.preedit_method(),
+      config.punctuation_method(), config.symbol_method(), roman_table);
 
   // When custom_roman_table is set, force to create new table.
   bool update_custom_roman_table = false;
   if ((config.preedit_method() == config::Config::ROMAN) &&
-      config.has_custom_roman_table() && !config.custom_roman_table().empty()) {
+      roman_table == config::Config::ROMAN_TABLE_CUSTOM) {
     const uint64_t custom_roman_table_fingerprint =
         CityFingerprint(config.custom_roman_table());
     if (custom_roman_table_fingerprint != custom_roman_table_fingerprint_) {

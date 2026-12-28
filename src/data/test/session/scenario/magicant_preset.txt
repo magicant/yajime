@@ -1,0 +1,52 @@
+# magicant 用のプリセットの動作を確かめる。
+
+SEND_KEY	ON
+SET_CONFIG	preedit_method	ROMAN
+SET_CONFIG	session_keymap	MAGICANT
+SET_CONFIG	roman_table	ROMAN_TABLE_MAGICANT
+SWITCH_COMPOSITION_MODE	HIRAGANA
+
+# ローマ字表
+SEND_KEYS	wiwewo
+EXPECT_PREEDIT	ゐゑを
+SEND_KEY	ESC
+SEND_KEYS	cacicuceco
+EXPECT_PREEDIT	ちゃちちゅちぇちょ
+SEND_KEY	ESC
+SEND_KEYS	qaqiquqeqo
+EXPECT_PREEDIT	ぱぴぷぺぽ
+SEND_KEY	ESC
+SEND_KEYS	qyaqyuqyoqqya
+EXPECT_PREEDIT	ぴゃぴゅぴょっぴゃ
+SEND_KEY	ESC
+SEND_KEYS	kwagwaswazwa
+EXPECT_PREEDIT	くゎぐゎすゎずゎ
+SEND_KEY	ESC
+SEND_KEYS	htahtihtuhtehto
+EXPECT_PREEDIT	ひゃひぃひゅひぇひょ
+SEND_KEY	ESC
+SEND_KEYS	yidsakdsa
+EXPECT_PREEDIT	いださくださ
+SEND_KEY	ESC
+# ll だけは、続きの入力に l を残さない。
+SEND_KEYS	illtakka
+EXPECT_PREEDIT	いったっか
+SEND_KEY	ESC
+
+# 変換前のスペースキーは空白 (かな入力中は全角) を入力し、変換キーが変換する。
+SEND_KEYS	a
+SEND_KEY	SPACE
+SEND_KEYS	i
+EXPECT_PREEDIT	あ　い
+SEND_KEY	ESC
+SEND_KEYS	ai
+SEND_KEY	HENKAN
+SEND_KEY	HENKAN
+EXPECT_HAS_CANDIDATES
+SEND_KEY	ESC
+SEND_KEY	ESC
+
+# 何も入力していないときの無変換キーは IME を無効にする。
+SEND_KEY	MUHENKAN
+TEST_SEND_KEY	a
+EXPECT_CONSUMED	false

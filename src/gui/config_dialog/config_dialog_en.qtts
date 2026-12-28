@@ -478,6 +478,21 @@
 <context>
     <name>mozc::gui::ConfigDialog</name>
     <message>
+        <location filename="config_dialog.cc" line="166"/>
+        <source>Custom romaji table</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="config_dialog.cc" line="168"/>
+        <source>Standard</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="config_dialog.cc" line="350"/>
+        <source>The current custom romaji table is empty. When custom romaji table is selected, you must customize it.</source>
+        <translation></translation>
+    </message>
+    <message>
         <location filename="config_dialog.cc" line="130"/>
         <source>Custom keymap</source>
         <translation></translation>
@@ -846,8 +861,13 @@
         <translation></translation>
     </message>
     <message>
-        <location filename="roman_table_editor.cc" line="46"/>
-        <source>Reset to defaults</source>
+        <location filename="roman_table_editor.cc" line="80"/>
+        <source>Import predefined romaji table</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="roman_table_editor.cc" line="82"/>
+        <source>Standard</source>
         <translation></translation>
     </message>
     <message>

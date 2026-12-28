@@ -301,6 +301,8 @@ TEST_F(KeyMapTest, GetKeyMapFileName) {
                KeyMapManager::GetKeyMapFileName(config::Config::KOTOERI));
   EXPECT_STREQ("system://chromeos.tsv",
                KeyMapManager::GetKeyMapFileName(config::Config::CHROMEOS));
+  EXPECT_STREQ("system://magicant.tsv",
+               KeyMapManager::GetKeyMapFileName(config::Config::MAGICANT));
   EXPECT_STREQ("user://keymap.tsv",
                KeyMapManager::GetKeyMapFileName(config::Config::CUSTOM));
 }
@@ -366,6 +368,11 @@ TEST_F(KeyMapTest, LoadStreamWithErrors) {
 
   errors.clear();
   is = ConfigFileStream::OpenReadText("system://mobile.tsv");
+  EXPECT_TRUE(manager_peer.LoadStreamWithErrors(is.get(), &errors));
+  EXPECT_TRUE(errors.empty());
+
+  errors.clear();
+  is = ConfigFileStream::OpenReadText("system://magicant.tsv");
   EXPECT_TRUE(manager_peer.LoadStreamWithErrors(is.get(), &errors));
   EXPECT_TRUE(errors.empty());
 }

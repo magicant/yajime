@@ -63,6 +63,7 @@ static constexpr char kKotoeriKeyMapFile[] = "system://kotoeri.tsv";
 // keymap.tsv is a write-only file for debugging purposes.
 static constexpr char kCustomKeyMapFile[] = "user://keymap.tsv";
 static constexpr char kMobileKeyMapFile[] = "system://mobile.tsv";
+static constexpr char kMagicantKeyMapFile[] = "system://magicant.tsv";
 static constexpr char kChromeOsKeyMapFile[] = "system://chromeos.tsv";
 static constexpr char kOverlayHenkanMuhenkanToImeOnOffKeyMapFile[] =
     "system://overlay_henkan_muhenkan_to_ime_on_off.tsv";
@@ -222,6 +223,8 @@ const char* KeyMapManager::GetKeyMapFileName(
       return kKotoeriKeyMapFile;
     case config::Config::CHROMEOS:
       return kChromeOsKeyMapFile;
+    case config::Config::MAGICANT:
+      return kMagicantKeyMapFile;
     case config::Config::CUSTOM:
       return kCustomKeyMapFile;
     case config::Config::OVERLAY_HENKAN_MUHENKAN_TO_IME_ON_OFF:

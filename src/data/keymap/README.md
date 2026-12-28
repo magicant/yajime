@@ -16,6 +16,8 @@ Shortcut keys are configurable from the preferences dialog GUI.
     +   macOS style keymap. default for the macOS version.
 *   chromeos.tsv
     +   default keymap for ChromeOS, similar with the Windows style.
+*   magicant.tsv
+    +   magicant (Yajime の作者) 用のキー設定。Yajime で加へたもの。
 *   mobile.tsv
     +   Keymap for mobile input.
 *   overlay_kenkan_muhenkan_to_ime_on_off.tsv

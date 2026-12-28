@@ -46,6 +46,7 @@
 #include "base/port.h"
 #include "base/run_level.h"
 #include "client/client.h"
+#include "composer/table.h"
 #include "config/config_handler.h"
 #include "gui/base/util.h"
 #include "gui/config_dialog/keymap_editor.h"
@@ -146,14 +147,24 @@ ConfigDialog::ConfigDialog()
   symbolsSettingComboBox->addItem(QString::fromUtf8("「」／"));
   symbolsSettingComboBox->addItem(QString::fromUtf8("[]・"));
 
-  keymapSettingComboBox->addItem(tr("Custom keymap"));
-  keymapSettingComboBox->addItem(tr("ATOK"));
-  keymapSettingComboBox->addItem(tr("MS-IME"));
-  keymapSettingComboBox->addItem(tr("Kotoeri"));
+  // 項目の位置と設定の値は一致しないので、値を項目のデータとして持たせる。
+  keymapSettingComboBox->addItem(tr("Custom keymap"), config::Config::CUSTOM);
+  keymapSettingComboBox->addItem(tr("ATOK"), config::Config::ATOK);
+  keymapSettingComboBox->addItem(tr("MS-IME"), config::Config::MSIME);
+  keymapSettingComboBox->addItem(tr("Kotoeri"), config::Config::KOTOERI);
+  keymapSettingComboBox->addItem(tr("magicant"), config::Config::MAGICANT);
 
   keymapname_sessionkeymap_map_[tr("ATOK")] = config::Config::ATOK;
   keymapname_sessionkeymap_map_[tr("MS-IME")] = config::Config::MSIME;
   keymapname_sessionkeymap_map_[tr("Kotoeri")] = config::Config::KOTOERI;
+  keymapname_sessionkeymap_map_[tr("magicant")] = config::Config::MAGICANT;
+
+  romanTableSettingComboBox->addItem(tr("Custom romaji table"),
+                                     config::Config::ROMAN_TABLE_CUSTOM);
+  romanTableSettingComboBox->addItem(tr("Standard"),
+                                     config::Config::ROMAN_TABLE_STANDARD);
+  romanTableSettingComboBox->addItem(tr("magicant"),
+                                     config::Config::ROMAN_TABLE_MAGICANT);
 
   inputModeComboBox->addItem(tr("Romaji"));
   inputModeComboBox->addItem(tr("Kana"));
@@ -346,6 +357,16 @@ bool ConfigDialog::Update() {
     return false;
   }
 
+  if (config.preedit_method() == config::Config::ROMAN &&
+      config.roman_table() == config::Config::ROMAN_TABLE_CUSTOM &&
+      config.custom_roman_table().empty()) {
+    QMessageBox::warning(this, windowTitle(),
+                         tr("The current custom romaji table is empty. "
+                            "When custom romaji table is selected, "
+                            "you must customize it."));
+    return false;
+  }
+
   if constexpr (port::IsWindows()) {
     if ((initial_preedit_method_ !=
          static_cast<int>(config.preedit_method())) ||
@@ -400,6 +421,22 @@ bool ConfigDialog::Update() {
 #define SET_COMBOBOX(combobox, enumname, field)                    \
   do {                                                             \
     (combobox)->setCurrentIndex(static_cast<int>(config.field())); \
+  } while (0)
+
+// 項目のデータとして値を持つコンボボックス用。一覧にない値が設定されてゐるときは何も
+// 選ばず、保存するときも元の値を変へない。
+#define SET_COMBOBOX_BY_DATA(combobox, value)           \
+  do {                                                  \
+    (combobox)->setCurrentIndex(                        \
+        (combobox)->findData(static_cast<int>(value))); \
+  } while (0)
+
+#define GET_COMBOBOX_BY_DATA(combobox, enumname, field)           \
+  do {                                                            \
+    if ((combobox)->currentIndex() >= 0) {                        \
+      config->set_##field(static_cast<config::Config_##enumname>( \
+          (combobox)->currentData().toInt()));                    \
+    }                                                             \
   } while (0)
 
 #define SET_CHECKBOX(checkbox, field)       \
@@ -465,7 +502,9 @@ void ConfigDialog::ConvertFromProto(const config::Config& config) {
                selection_shortcut);
   SET_COMBOBOX(numpadCharacterFormComboBox, NumpadCharacterForm,
                numpad_character_form);
-  SET_COMBOBOX(keymapSettingComboBox, SessionKeymap, session_keymap);
+  SET_COMBOBOX_BY_DATA(keymapSettingComboBox, config.session_keymap());
+  SET_COMBOBOX_BY_DATA(romanTableSettingComboBox,
+                       composer::Table::GetEffectiveRomanTable(config));
 
   custom_keymap_table_ = config.custom_keymap_table();
   custom_roman_table_ = config.custom_roman_table();
@@ -548,7 +587,8 @@ void ConfigDialog::ConvertToProto(config::Config* config) const {
                selection_shortcut);
   GET_COMBOBOX(numpadCharacterFormComboBox, NumpadCharacterForm,
                numpad_character_form);
-  GET_COMBOBOX(keymapSettingComboBox, SessionKeymap, session_keymap);
+  GET_COMBOBOX_BY_DATA(keymapSettingComboBox, SessionKeymap, session_keymap);
+  GET_COMBOBOX_BY_DATA(romanTableSettingComboBox, RomanTable, roman_table);
 
   config->set_custom_keymap_table(custom_keymap_table_);
 
@@ -625,6 +665,8 @@ void ConfigDialog::ConvertToProto(config::Config* config) const {
 #undef SET_COMBOBOX
 #undef SET_CHECKBOX
 #undef GET_COMBOBOX
+#undef SET_COMBOBOX_BY_DATA
+#undef GET_COMBOBOX_BY_DATA
 #undef GET_CHECKBOX
 
 void ConfigDialog::clicked(QAbstractButton* button) {
@@ -694,15 +736,23 @@ void ConfigDialog::EditKeymap() {
 }
 
 void ConfigDialog::EditRomanTable() {
-  std::string output;
-  if (gui::RomanTableEditorDialog::Show(this, custom_roman_table_, &output)) {
-    custom_roman_table_ = output;
+  config::Config::RomanTable roman_table =
+      static_cast<config::Config::RomanTable>(
+          romanTableSettingComboBox->currentData().toInt());
+  if (gui::RomanTableEditorDialog::Show(this, &roman_table,
+                                        &custom_roman_table_)) {
+    romanTableSettingComboBox->setCurrentIndex(
+        romanTableSettingComboBox->findData(static_cast<int>(roman_table)));
   }
 }
 
 void ConfigDialog::SelectInputModeSetting(int index) {
   // enable "EDIT" button if roman mode is selected
-  editRomanTableButton->setEnabled((index == 0));
+  // Windows では「(切替可)」の付くローマ字入力の項目もある。
+  const bool is_roman =
+      (index % kPreeditMethodSize == static_cast<int>(config::Config::ROMAN));
+  romanTableSettingComboBox->setEnabled(is_roman);
+  editRomanTableButton->setEnabled(is_roman);
 }
 
 void ConfigDialog::SelectAutoConversionSetting(int state) {

@@ -129,6 +129,15 @@ class Table final {
     return special_key_map_.Parse(input);
   }
 
+  // 設定に従って実際に使ふローマ字表を返す。カスタムの表が空なら標準の表になる。
+  static config::Config::RomanTable GetEffectiveRomanTable(
+      const config::Config& config);
+
+  // プリセットのローマ字表のファイル名を返す。
+  // ROMAN_TABLE_CUSTOM を渡すと、標準の表のファイル名を返す。
+  static const char* GetRomanTableFileName(
+      config::Config::RomanTable roman_table);
+
   // Return the default table.
   static const Table& GetDefaultTable();
 
@@ -172,6 +181,7 @@ class TableManager {
   //  config::Config::PreeditMethod
   //  config::Config::PunctuationMethod
   //  config::Config::SymbolMethod
+  //  config::Config::RomanTable
   absl::flat_hash_map<size_t, std::shared_ptr<const Table>> table_map_;
   // Fingerprint for Config::custom_roman_table;
   uint64_t custom_roman_table_fingerprint_;
