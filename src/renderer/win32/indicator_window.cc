@@ -285,7 +285,7 @@ class IndicatorWindow::WindowImpl
         info.label = "あ";
         break;
       case commands::FULL_KATAKANA:
-        info.label = "ア";
+        info.label = "カ";
         break;
       case commands::HALF_ASCII:
         info.label = "_A";
@@ -294,7 +294,7 @@ class IndicatorWindow::WindowImpl
         info.label = "Ａ";
         break;
       case commands::HALF_KATAKANA:
-        info.label = "_ｱ";
+        info.label = "_ｶ";
         break;
     }
     if (!info.label.empty()) {

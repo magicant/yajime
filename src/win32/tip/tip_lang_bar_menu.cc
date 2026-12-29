@@ -44,11 +44,13 @@
 
 #include <algorithm>
 #include <cstddef>
+#include <optional>
 #include <string>
 #include <utility>
 
 #include "base/win32/com.h"
 #include "base/win32/com_implements.h"
+#include "win32/base/input_mode_icon.h"
 #include "win32/base/tsf_profile.h"
 #include "win32/tip/tip_dll_module.h"
 #include "win32/tip/tip_lang_bar_callback.h"
@@ -75,6 +77,39 @@ HICON LoadIconFromResource(HINSTANCE instance, UINT icon_id) {
   return static_cast<HICON>(::LoadImage(instance, MAKEINTRESOURCE(icon_id),
                                         IMAGE_ICON, icon_size, icon_size,
                                         LR_CREATEDIBSECTION));
+}
+
+std::optional<InputModeGlyph> GetInputModeGlyph(UINT icon_id) {
+  switch (icon_id) {
+    case IDI_HIRAGANA:
+      return InputModeGlyph::kHiragana;
+    case IDI_FULL_KATAKANA:
+      return InputModeGlyph::kFullKatakana;
+    case IDI_HALF_KATAKANA:
+      return InputModeGlyph::kHalfKatakana;
+    case IDI_FULL_ALPHANUMERIC:
+      return InputModeGlyph::kFullAlphanumeric;
+    case IDI_HALF_ALPHANUMERIC:
+      return InputModeGlyph::kHalfAlphanumeric;
+    case IDI_DIRECT:
+      return InputModeGlyph::kDirect;
+    case IDI_DISABLED:
+      return InputModeGlyph::kDisabled;
+    default:
+      return std::nullopt;
+  }
+}
+
+// Creates an icon without an outline that suits the color of the taskbar.
+// Returns nullptr if that is impossible.
+HICON CreateIconForTaskbar(UINT icon_id) {
+  const std::optional<InputModeGlyph> glyph = GetInputModeGlyph(icon_id);
+  const std::optional<COLORREF> color = GetTaskbarTextColor();
+  if (!glyph.has_value() || !color.has_value()) {
+    return nullptr;
+  }
+  return CreateInputModeIcon(*glyph, ::GetSystemMetrics(SM_CYSMICON), *color)
+      .release();
 }
 
 }  // namespace
@@ -371,7 +406,12 @@ STDMETHODIMP TipLangBarButton::GetIcon(HICON* icon) {
   //  Excerpt: http://msdn.microsoft.com/en-us/library/ms628718.aspx
   //  The caller must free this icon when it is no longer required by
   //  calling DestroyIcon.
-  *icon = LoadIconFromResource(TipDllModule::module_handle(), data.icon_id_);
+  *icon = CreateIconForTaskbar(data.icon_id_);
+  if (*icon == nullptr) {
+    // The icons in the resource have an outline, so they are legible to some
+    // extent on any background.
+    *icon = LoadIconFromResource(TipDllModule::module_handle(), data.icon_id_);
+  }
   return (*icon ? S_OK : E_FAIL);
 }
 
