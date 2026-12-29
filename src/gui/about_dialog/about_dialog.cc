@@ -30,7 +30,6 @@
 #include "gui/about_dialog/about_dialog.h"
 
 #include <QtGui>
-#include <algorithm>
 #include <memory>
 #include <string>
 
@@ -45,6 +44,12 @@
 namespace mozc {
 namespace gui {
 namespace {
+
+// The size of the product image and its right margin in device-independent
+// pixels. They are chosen so that the size and the position of the image become
+// integers in physical pixels when the display scale is a multiple of 25%.
+constexpr int kProductImageSize = 112;
+constexpr int kProductImageMargin = 10;
 
 void defaultLinkActivated(const QString &str) {
   QByteArray utf8 = str.toUtf8();
@@ -126,12 +131,17 @@ AboutDialog::AboutDialog(QWidget *parent)
 void AboutDialog::paintEvent(QPaintEvent *event) {
   // draw product logo
   QPainter painter(this);
-  const QRect image_rect = product_image_->rect();
-  // allow clipping on right / bottom borders
-  const QRect draw_rect(std::max(5, width() - image_rect.width() - 15),
-                        std::max(0, color_frame->y() - image_rect.height()),
-                        image_rect.width(), image_rect.height());
-  painter.drawImage(draw_rect, *product_image_);
+  // Scale the image to the physical size so that it is not blurred on high-DPI
+  // displays.
+  const qreal ratio = devicePixelRatioF();
+  QImage image = product_image_->scaled(
+      QSize(kProductImageSize, kProductImageSize) * ratio, Qt::KeepAspectRatio,
+      Qt::SmoothTransformation);
+  image.setDevicePixelRatio(ratio);
+  // Center the image vertically in the area above color_frame.
+  painter.drawImage(QPoint(width() - kProductImageSize - kProductImageMargin,
+                           (color_frame->y() - kProductImageSize) / 2),
+                    image);
 }
 
 void AboutDialog::SetLinkCallback(LinkCallbackInterface *callback) {
