@@ -11,12 +11,12 @@
     <message>
         <location filename="error_message_dialog.cc" line="58"/>
         <source>Conversion engine is not responding. Please restart this application.</source>
-        <translation>変換エンジンプログラムが反応していません。このアプリケーションを再起動してください。</translation>
+        <translation>変換エンジンプログラムが反応してゐません。このアプリケーションを再起動してください。</translation>
     </message>
     <message>
         <location filename="error_message_dialog.cc" line="61"/>
         <source>Connecting to an incompatible conversion engine. Please restart your computer to enable [ProductName]. If this problem persists, please uninstall [ProductName] and install it again.</source>
-        <translation>互換性のない変換エンジンプログラムに接続しています。新しい [ProductName]を利用するためにコンピュータを再起動してください。問題が解決されない場合は、お手数ですが一度アンインストールしてから再インストールしてください。</translation>
+        <translation>互換性のない変換エンジンプログラムに接続してゐます。新しい [ProductName]を利用するためにコンピュータを再起動してください。問題が解決されない場合は、お手数ですが一度アンインストールしてから再インストールしてください。</translation>
     </message>
     <message>
         <location filename="error_message_dialog.cc" line="66"/>
@@ -26,7 +26,7 @@
     <message>
         <location filename="error_message_dialog.cc" line="70"/>
         <source>Conversion engine is killed unexceptionally. Restarting the engine...</source>
-        <translation>変換エンジンプログラムが異常終了しました。再起動しています。</translation>
+        <translation>変換エンジンプログラムが異常終了しました。再起動してゐます。</translation>
     </message>
     <message>
         <location filename="error_message_dialog.cc" line="73"/>

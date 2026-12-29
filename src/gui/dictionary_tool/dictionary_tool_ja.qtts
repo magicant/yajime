@@ -80,7 +80,7 @@
     <message>
         <location filename="dictionary_tool.cc" line="249"/>
         <source>Importing new words...</source>
-        <translation>単語をインポートしています...</translation>
+        <translation>単語をインポートしてゐます...</translation>
     </message>
 </context>
 <context>
@@ -153,7 +153,7 @@
     <message>
         <location filename="dictionary_tool.cc" line="529"/>
         <source>Making dangerously large user dictionary file. If the dictionary file turns out to be larger than 256Mbyte, the dictionary loader skips to handle all the words to prevent the converter from being halted.</source>
-        <translation>非常に大きなユーザ辞書を作成しようとしています。辞書サイズが 256MB を超える場合、変換エンジンプログラムのリソース不足による異常動作を回避するためすべての単語がロードされない場合があります。ご了承ください。</translation>
+        <translation>非常に大きなユーザ辞書を作成しようとしてゐます。辞書サイズが 256MB を超える場合、変換エンジンプログラムのリソース不足による異常動作を回避するためすべての単語がロードされない場合があります。ご了承ください。</translation>
     </message>
     <message>
         <location filename="dictionary_tool.cc" line="612"/>
@@ -178,7 +178,7 @@
         <location filename="dictionary_tool.cc" line="899"/>
         <location filename="dictionary_tool.cc" line="941"/>
         <source>No dictionary is selected.</source>
-        <translation>辞書が選択されていません。</translation>
+        <translation>辞書が選択されてゐません。</translation>
     </message>
     <message>
         <location filename="dictionary_tool.cc" line="676"/>
@@ -200,16 +200,16 @@
         <source>You have imported a file in an invalid or unsupported file format.
 
 Please check the file format. ATOK11 or older format is not supported by %1.</source>
-        <translation>指定されたファイルは %1 でサポートされていないフォーマットで保存されています。
+        <translation>指定されたファイルは %1 でサポートされてゐないフォーマットで保存されてゐます。
 
 インポート対象のファイルフォーマットを確認してください。
 
-ATOK・ことえり・MS-IMEのバイナリ形式の辞書はインポートできません。一度ATOK・ことえり・MS-IMEの辞書ツールを使ってテキスト形式として書き出してから、インポートしてください。ATOK11 以前のファイル形式はサポートしていません。</translation>
+ATOK・ことえり・MS-IMEのバイナリ形式の辞書はインポートできません。一度ATOK・ことえり・MS-IMEの辞書ツールを使ってテキスト形式として書き出してから、インポートしてください。ATOK11 以前のファイル形式はサポートしてゐません。</translation>
     </message>
     <message>
         <location filename="dictionary_tool.cc" line="795"/>
         <source>%1 doesn&apos;t have enough space to import all words in the file. First %2 entries are imported.</source>
-        <translation>%1 にはファイル中のすべての単語をインポートするための領域が不足しています。先頭の %2 単語のみインポートします。</translation>
+        <translation>%1 にはファイル中のすべての単語をインポートするための領域が不足してゐます。先頭の %2 単語のみインポートします。</translation>
     </message>
     <message>
         <location filename="dictionary_tool.cc" line="802"/>
@@ -218,7 +218,7 @@ ATOK・ことえり・MS-IMEのバイナリ形式の辞書はインポートで�
 Some imported words were not recognized by %3. Please check the original import file.</source>
         <translation>%1 エントリーを %2 にインポートしました。
 
-%3 で取り扱えない可能性がある単語が含まれています。元のインポート対象ファイルを確認してください。</translation>
+%3 で取り扱へない可能性がある単語が含まれてゐます。元のインポート対象ファイルを確認してください。</translation>
     </message>
     <message>
         <location filename="dictionary_tool.cc" line="890"/>
@@ -238,7 +238,7 @@ Some imported words were not recognized by %3. Please check the original import 
     <message>
         <location filename="dictionary_tool.cc" line="1465"/>
         <source>Dictionary name is empty.</source>
-        <translation>辞書名が入力されていません。</translation>
+        <translation>辞書名が入力されてゐません。</translation>
     </message>
     <message>
         <location filename="dictionary_tool.cc" line="1470"/>
@@ -248,7 +248,7 @@ Some imported words were not recognized by %3. Please check the original import 
     <message>
         <location filename="dictionary_tool.cc" line="1460"/>
         <source>An invalid character is included in the dictionary name.</source>
-        <translation>辞書名に使用できない文字が含まれています。</translation>
+        <translation>辞書名に使用できない文字が含まれてゐます。</translation>
     </message>
     <message>
         <location filename="dictionary_tool.cc" line="319"/>
@@ -315,7 +315,7 @@ Some imported words were not recognized by %3. Please check the original import 
     <message>
         <location filename="dictionary_tool.cc" line="1054"/>
         <source>Deleting the selected words...</source>
-        <translation>単語を削除しています...</translation>
+        <translation>単語を削除してゐます...</translation>
     </message>
     <message>
         <location filename="dictionary_tool.cc" line="1125"/>
@@ -327,7 +327,7 @@ The target dictionary can have maximum %1 entries.</source>
     <message>
         <location filename="dictionary_tool.cc" line="1138"/>
         <source>Moving the selected words...</source>
-        <translation>単語を移動しています...</translation>
+        <translation>単語を移動してゐます...</translation>
     </message>
     <message>
         <location filename="dictionary_tool.cc" line="1182"/>
@@ -337,7 +337,7 @@ The target dictionary can have maximum %1 entries.</source>
     <message>
         <location filename="dictionary_tool.cc" line="1214"/>
         <source>An invalid character is included in the reading.</source>
-        <translation>よみに使用できない文字が含まれています。</translation>
+        <translation>よみに使用できない文字が含まれてゐます。</translation>
     </message>
     <message>
         <location filename="dictionary_tool.cc" line="1247"/>

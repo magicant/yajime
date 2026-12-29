@@ -177,7 +177,7 @@
     <message>
         <location filename="config_dialog.ui" line="790"/>
         <source>Always use Japanese keyboard layout for Japanese input</source>
-        <translation>日本語入力では常に日本語キー配列を使う</translation>
+        <translation>日本語入力では常に日本語キー配列を使ふ</translation>
     </message>
     <message>
         <location filename="config_dialog.ui" line="824"/>
@@ -353,7 +353,7 @@
     <message>
         <location filename="config_dialog.ui" line="1395"/>
         <source>Disable Keyboard layout hotkey (Ctrl+Shift)</source>
-        <translation>ホットキー(Ctrl+Shift)による IME の切り替えを無効化する</translation>
+        <translation>ホットキー(Ctrl+Shift)による IME の切り替へを無効化する</translation>
     </message>
     <message>
         <location filename="config_dialog.ui" line="1338"/>
@@ -541,7 +541,7 @@
         <location filename="config_dialog.cc" line="148"/>
         <location filename="config_dialog.cc" line="164"/>
         <source>Follow input mode</source>
-        <translation>入力モードに従う</translation>
+        <translation>入力モードに従ふ</translation>
     </message>
     <message>
         <location filename="config_dialog.cc" line="149"/>
@@ -649,7 +649,7 @@
         <location filename="config_dialog.cc" line="732"/>
         <location filename="config_dialog.cc" line="754"/>
         <source>[ProductName] Converter is not running. Settings were not saved.</source>
-        <translation>変換サーバが反応していません。設定の反映に失敗しました。</translation>
+        <translation>変換サーバが反応してゐません。設定の反映に失敗しました。</translation>
     </message>
     <message>
         <location filename="config_dialog.cc" line="849"/>
@@ -679,12 +679,12 @@
     <message>
         <location filename="config_dialog.cc" line="718"/>
         <source>Do you want to clear personalization data? Input history is not reset with this operation. Please open &quot;suggestion&quot; tab to remove input history data.</source>
-        <translation>学習結果がリセットされます。実行しますか？ 入力履歴データはリセットされません。入力履歴データのリセットは「サジェスト→全入力履歴の削除」で行えます。</translation>
+        <translation>学習結果がリセットされます。実行しますか？ 入力履歴データはリセットされません。入力履歴データのリセットは「サジェスト→全入力履歴の削除」で行へます。</translation>
     </message>
     <message>
         <location filename="config_dialog.cc" line="776"/>
         <source>[ProductName] Converter is not running. Operation was not executed.</source>
-        <translation>[ProductName]コンバーターが起動していません。設定の反映に失敗しました。</translation>
+        <translation>[ProductName]コンバーターが起動してゐません。設定の反映に失敗しました。</translation>
     </message>
     <message>
         <location filename="config_dialog.cc" line="742"/>
@@ -723,7 +723,7 @@
         <location filename="generic_table_editor.cc" line="138"/>
         <location filename="generic_table_editor.cc" line="204"/>
         <source>No entry is selected</source>
-        <translation>エントリーが選択されていません</translation>
+        <translation>エントリーが選択されてゐません</translation>
     </message>
     <message>
         <location filename="generic_table_editor.cc" line="215"/>
@@ -934,7 +934,7 @@
     <message>
         <location filename="roman_table_editor.cc" line="193"/>
         <source>Input fields contain capital characters. &quot;Shift-mode-switch&quot; function should be Off with this new mapping.</source>
-        <translation>入力フィールドに大文字のアルファベットが含まれています。新しい設定では「シフトキーによる入力切替」をオフにしてください。</translation>
+        <translation>入力フィールドに大文字のアルファベットが含まれてゐます。新しい設定では「シフトキーによる入力切替」をオフにしてください。</translation>
     </message>
     <message>
         <location filename="roman_table_editor.cc" line="220"/>

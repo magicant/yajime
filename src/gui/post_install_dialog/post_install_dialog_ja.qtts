@@ -26,7 +26,7 @@
     <message>
         <location filename="post_install_dialog.ui" line="83"/>
         <source>Disable Keyboard layout hotkey (Ctrl+Shift)</source>
-        <translation>押し間違えの多いホットキー(Ctrl+Shift)による IME の切り替えを無効化する</translation>
+        <translation>押し間違への多いホットキー(Ctrl+Shift)による IME の切り替へを無効化する</translation>
     </message>
 </context>
 </TS>
