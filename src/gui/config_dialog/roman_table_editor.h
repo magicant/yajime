@@ -37,6 +37,7 @@
 
 #include "absl/container/fixed_array.h"
 #include "gui/config_dialog/generic_table_editor.h"
+#include "protocol/config.pb.h"
 
 namespace mozc {
 namespace gui {
@@ -47,9 +48,10 @@ class RomanTableEditorDialog : public GenericTableEditorDialog {
  public:
   explicit RomanTableEditorDialog(QWidget *parent);
 
-  // show a modal dialog
-  static bool Show(QWidget *parent, const std::string &current_roman_table,
-                   std::string *new_roman_table);
+  // モーダルダイアログを表示する。引数には現在の設定を渡す。
+  // OK で閉ぢたときだけ true を返し、両方の引数を新しい設定に書き換へる。
+  static bool Show(QWidget *parent, config::Config::RomanTable *roman_table,
+                   std::string *custom_roman_table);
 
  protected slots:
   void UpdateMenuStatus() override;
@@ -63,11 +65,16 @@ class RomanTableEditorDialog : public GenericTableEditorDialog {
   bool Update() override;
 
  private:
-  bool LoadDefaultRomanTable();
-  static std::string GetDefaultRomanTable();
+  bool LoadPresetRomanTable(config::Config::RomanTable roman_table);
+  static std::string GetPresetRomanTable(
+      config::Config::RomanTable roman_table);
 
  private:
   absl::FixedArray<QAction *> actions_;
+  absl::FixedArray<QAction *> import_actions_;
+  // 最後に読み込んだプリセット。まだなければ ROMAN_TABLE_CUSTOM。
+  config::Config::RomanTable loaded_preset_ =
+      config::Config::ROMAN_TABLE_CUSTOM;
   QString dialog_title_;
 };
 

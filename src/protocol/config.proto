@@ -130,6 +130,8 @@ message Config {
     MOBILE = 4;
     CHROMEOS = 5;
     OVERLAY_HENKAN_MUHENKAN_TO_IME_ON_OFF = 100;
+    // Yajime で加へた値。Mozc が後で足す値と重ならないやうに、離れた番号を使ふ。
+    MAGICANT = 1000;
     OVERLAY_FOR_TEST = 10000;
   }
   optional SessionKeymap session_keymap = 41 [default = NONE];
@@ -140,6 +142,17 @@ message Config {
 
   // custom roman table
   optional bytes custom_roman_table = 43;
+
+  // Yajime で加へた項目。ローマ字表のプリセットを選ぶ。Mozc が後で足す項目と
+  // 重ならないやうに、離れた番号を使ふ。
+  enum RomanTable {
+    // custom_roman_table を使ふ。これが空なら ROMAN_TABLE_STANDARD と同じ。
+    // この項目がない古い設定も、この値として扱はれる。
+    ROMAN_TABLE_CUSTOM = 0;
+    ROMAN_TABLE_STANDARD = 1;
+    ROMAN_TABLE_MAGICANT = 2;
+  }
+  optional RomanTable roman_table = 1000 [default = ROMAN_TABLE_CUSTOM];
 
   enum PunctuationMethod {
     TOUTEN_KUTEN = 0;

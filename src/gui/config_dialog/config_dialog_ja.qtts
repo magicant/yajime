@@ -207,7 +207,7 @@
     <message>
         <location filename="config_dialog.ui" line="199"/>
         <source>Romaji table</source>
-        <translation>ローマ字テーブル</translation>
+        <translation>ローマ字対応表</translation>
     </message>
     <message>
         <location filename="config_dialog.ui" line="397"/>
@@ -477,6 +477,21 @@
 </context>
 <context>
     <name>mozc::gui::ConfigDialog</name>
+    <message>
+        <location filename="config_dialog.cc" line="166"/>
+        <source>Custom romaji table</source>
+        <translation>カスタム</translation>
+    </message>
+    <message>
+        <location filename="config_dialog.cc" line="168"/>
+        <source>Standard</source>
+        <translation>標準</translation>
+    </message>
+    <message>
+        <location filename="config_dialog.cc" line="350"/>
+        <source>The current custom romaji table is empty. When custom romaji table is selected, you must customize it.</source>
+        <translation>有効なローマ字対応表がありません。カスタムを選択した場合は、ローマ字対応表を編集する必要があります。</translation>
+    </message>
     <message>
         <location filename="config_dialog.cc" line="133"/>
         <source>Kotoeri</source>
@@ -869,14 +884,19 @@
         <translation>エクスポート...</translation>
     </message>
     <message>
-        <location filename="roman_table_editor.cc" line="46"/>
-        <source>Reset to defaults</source>
-        <translation>初期値に戻す</translation>
+        <location filename="roman_table_editor.cc" line="80"/>
+        <source>Import predefined romaji table</source>
+        <translation>定義済みのローマ字対応表からインポート</translation>
+    </message>
+    <message>
+        <location filename="roman_table_editor.cc" line="82"/>
+        <source>Standard</source>
+        <translation>標準</translation>
     </message>
     <message>
         <location filename="roman_table_editor.cc" line="48"/>
         <source>[ProductName] Romaji table editor</source>
-        <translation>[ProductName]ローマ字テーブル設定</translation>
+        <translation>[ProductName] ローマ字対応表の設定</translation>
     </message>
     <message>
         <location filename="roman_table_editor.cc" line="52"/>
@@ -909,7 +929,7 @@
     <message>
         <location filename="roman_table_editor.cc" line="153"/>
         <source>Romaji to Kana table is empty.</source>
-        <translation>ローマ字テーブルが空です</translation>
+        <translation>ローマ字対応表が空です</translation>
     </message>
     <message>
         <location filename="roman_table_editor.cc" line="193"/>
@@ -919,7 +939,7 @@
     <message>
         <location filename="roman_table_editor.cc" line="220"/>
         <source>Do you want to overwrite the current roman table?</source>
-        <translation>現在のローマ字テーブルを上書きしますか？</translation>
+        <translation>現在のローマ字対応表を上書きしますか？</translation>
     </message>
 </context>
 </TS>

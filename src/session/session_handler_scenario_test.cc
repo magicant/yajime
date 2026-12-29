@@ -133,6 +133,7 @@ const char* kScenarioFileList[] = {
 #endif  // !__APPLE__
     DATA_DIR "handwriting.txt",
     DATA_DIR "insert_characters.txt",
+    DATA_DIR "magicant_preset.txt",
     DATA_DIR "mobile_partial_variant_candidates.txt",
     DATA_DIR "on_off_cancel.txt",
     DATA_DIR "partial_suggestion.txt",

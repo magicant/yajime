@@ -76,6 +76,7 @@ constexpr config::Config::SessionKeymap kKeyMaps[] = {
     config::Config::ATOK,
     config::Config::MSIME,
     config::Config::KOTOERI,
+    config::Config::MAGICANT,
 };
 
 constexpr absl::string_view kKeyMapStatus[] = {
@@ -265,6 +266,7 @@ KeyMapEditorDialog::KeyMapEditorDialog(QWidget *parent)
   import_actions_[0] = sub_menu->addAction(tr("ATOK"));
   import_actions_[1] = sub_menu->addAction(tr("MS-IME"));
   import_actions_[2] = sub_menu->addAction(tr("Kotoeri"));
+  import_actions_[3] = sub_menu->addAction(tr("magicant"));
 
   mutable_edit_menu()->addSeparator();
   actions_[IMPORT_FROM_FILE_INDEX] =
@@ -335,6 +337,12 @@ bool KeyMapEditorDialog::LoadFromStream(std::istream *is) {
     return false;
   }
 
+  // 並べ替へが有効なまま行を足すと、足した行がその場で動いて表が壊れる。読み込む間は
+  // 無効にし、並び順の指定も解く。
+  mutable_table_widget()->setSortingEnabled(false);
+  mutable_table_widget()->horizontalHeader()->setSortIndicator(
+      -1, Qt::AscendingOrder);
+
   int row = 0;
   mutable_table_widget()->setRowCount(0);
   mutable_table_widget()->verticalHeader()->hide();
@@ -387,6 +395,8 @@ bool KeyMapEditorDialog::LoadFromStream(std::istream *is) {
     mutable_table_widget()->setItem(row, 2, command_item);
     ++row;
   }
+
+  mutable_table_widget()->setSortingEnabled(true);
 
   UpdateMenuStatus();
 

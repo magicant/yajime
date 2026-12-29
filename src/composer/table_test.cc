@@ -1192,5 +1192,78 @@ TEST_F(TableTest, TableManager) {
   }
 }
 
+TEST_F(TableTest, GetEffectiveRomanTable) {
+  config::Config config;
+  EXPECT_EQ(Table::GetEffectiveRomanTable(config),
+            Config::ROMAN_TABLE_STANDARD);
+
+  // roman_table がない古い設定では、カスタムの表をそのまま使ふ。
+  config.set_custom_roman_table("a\t[A]\n");
+  EXPECT_EQ(Table::GetEffectiveRomanTable(config), Config::ROMAN_TABLE_CUSTOM);
+
+  // プリセットを選んでゐるときは、カスタムの表が残ってゐても使はない。
+  config.set_roman_table(Config::ROMAN_TABLE_STANDARD);
+  EXPECT_EQ(Table::GetEffectiveRomanTable(config),
+            Config::ROMAN_TABLE_STANDARD);
+  config.set_roman_table(Config::ROMAN_TABLE_MAGICANT);
+  EXPECT_EQ(Table::GetEffectiveRomanTable(config),
+            Config::ROMAN_TABLE_MAGICANT);
+}
+
+TEST_F(TableTest, GetRomanTableFileName) {
+  EXPECT_STREQ("system://romanji-hiragana.tsv",
+               Table::GetRomanTableFileName(Config::ROMAN_TABLE_STANDARD));
+  EXPECT_STREQ("system://romanji-hiragana_magicant.tsv",
+               Table::GetRomanTableFileName(Config::ROMAN_TABLE_MAGICANT));
+  EXPECT_STREQ("system://romanji-hiragana.tsv",
+               Table::GetRomanTableFileName(Config::ROMAN_TABLE_CUSTOM));
+}
+
+TEST_F(TableTest, RomanTablePresets) {
+  for (const Config::RomanTable roman_table :
+       {Config::ROMAN_TABLE_STANDARD, Config::ROMAN_TABLE_MAGICANT}) {
+    config::Config config;
+    config.set_roman_table(roman_table);
+    config.set_custom_roman_table("a\t[A]\n");
+    Table table;
+    ASSERT_TRUE(
+        table.InitializeWithRequestAndConfig(commands::Request(), config));
+    const Entry* entry = table.LookUp("a");
+    ASSERT_NE(entry, nullptr);
+    EXPECT_EQ(entry->result(), "あ");
+  }
+}
+
+TEST_F(TableTest, TableManagerSwitchesRomanTable) {
+  TableManager table_manager;
+  const commands::Request request;
+  config::Config config;
+  config.set_custom_roman_table("a\t[A]\n");
+
+  const std::shared_ptr<const Table> custom =
+      table_manager.GetTable(request, config);
+  ASSERT_NE(custom, nullptr);
+  EXPECT_EQ(custom->LookUp("ka"), nullptr);
+
+  config.set_roman_table(Config::ROMAN_TABLE_STANDARD);
+  const std::shared_ptr<const Table> standard =
+      table_manager.GetTable(request, config);
+  ASSERT_NE(standard, nullptr);
+  EXPECT_NE(standard->LookUp("ka"), nullptr);
+
+  config.set_roman_table(Config::ROMAN_TABLE_MAGICANT);
+  const std::shared_ptr<const Table> magicant =
+      table_manager.GetTable(request, config);
+  ASSERT_NE(magicant, nullptr);
+  EXPECT_NE(magicant, standard);
+
+  config.set_roman_table(Config::ROMAN_TABLE_CUSTOM);
+  EXPECT_EQ(table_manager.GetTable(request, config), custom);
+
+  // カスタムの表を空にしたら、前のカスタムの表ではなく標準の表を使ふ。
+  config.clear_custom_roman_table();
+  EXPECT_EQ(table_manager.GetTable(request, config), standard);
+}
+
 }  // namespace
 }  // namespace mozc::composer
