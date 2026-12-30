@@ -53,6 +53,7 @@ issue と pull request は受け付けてゐません。
 ## 文書
 
 - [辞書の作り方と精度の測り方](yajime/README.md)
+- [Windows での動作確認](yajime/ui_check/README.md)
 - [Windows でのビルド方法](docs/build_mozc_in_windows.md) (英語)
 
 ## ライセンス
