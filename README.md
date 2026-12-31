@@ -49,6 +49,9 @@ issue と pull request は受け付けてゐません。
 
 意見や提案、不具合や誤変換の報告は、
 [Discussions](https://github.com/magicant/yajime/discussions) にお寄せください。
+ただし、脆弱性は公開の場に書かず、
+[非公開の報告フォーム](https://github.com/magicant/yajime/security/advisories/new)から
+お知らせください。
 
 ## 文書
 
